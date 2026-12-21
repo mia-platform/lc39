@@ -130,6 +130,20 @@ test('Test Fastify creation without exported options', async assert => {
   assert.end()
 })
 
+test('Fastify creation does not emit deprecation warnings for request logging', async assert => {
+  const warnings = []
+  const onWarning = warning => warnings.push(warning.code)
+  process.on('warning', onWarning)
+  assert.teardown(() => process.off('warning', onWarning))
+
+  const fastifyInstance = await launch('./tests/modules/correct-module', { logLevel: 'silent', port: 3000 })
+  assert.teardown(() => fastifyInstance.close())
+  await new Promise(resolve => setImmediate(resolve))
+
+  assert.notOk(warnings.includes('FSTDEP023'))
+  assert.end()
+})
+
 test('Test Fastify plugin start with prefix', async assert => {
   const options = {
     logLevel: 'silent',
