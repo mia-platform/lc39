@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Raised the minimum supported Node.js versions (`engines.node`) to `^22.23.4 || ^24.22.1 || >=26.12.1`, the first releases patched against [CVE-2026-111497](https://github.com/advisories/GHSA-9v8h-qqgm-4m35) (out-of-bounds write in the Brotli decoder bundled in Node.js `zlib`). Services launched with lc39 must run on a patched Node.js runtime
+- Replaced the deprecated `disableRequestLogging` Fastify option with `logController`, removing the `FSTDEP023` deprecation warning at startup
 
 ### Added
 
